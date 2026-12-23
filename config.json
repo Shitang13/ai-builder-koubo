@@ -1,0 +1,739 @@
+{
+  "version": "3.1",
+  "chars_per_second": 4.4,
+  "profiles": {
+    "daily": {
+      "duration_seconds": 90,
+      "char_range": [
+        350,
+        420
+      ],
+      "prompt_template": "prompts/koubo-90s.md"
+    },
+    "flash": {
+      "duration_seconds": 60,
+      "char_range": [
+        230,
+        300
+      ],
+      "prompt_template": "prompts/koubo-flash.md"
+    }
+  },
+  "sources": {
+    "feed_x": "https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-x.json",
+    "feed_podcasts": "https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-podcasts.json",
+    "feed_blogs": "https://raw.githubusercontent.com/zarazhangrui/follow-builders/main/feed-blogs.json"
+  },
+  "selection": {
+    "max_builders": 20,
+    "max_tweets_per_builder": 3,
+    "tweet_char_cap": 700,
+    "max_podcasts": 2,
+    "transcript_head_chars": 3000,
+    "max_blogs": 3,
+    "blog_content_chars": 2500,
+    "extra_items_top": 12,
+    "events_top": 8,
+    "items_per_event": 6,
+    "vip_top": 12,
+    "enrich_top": 6
+  },
+  "monitor": {
+    "alert_score": 88,
+    "hot_signal_threshold": 92,
+    "controversy_alert": 0.65,
+    "breaking_score": 150,
+    "cooldown_hours": 4,
+    "max_alerts": 2,
+    "high_score": 125
+  },
+  "gate": {
+    "enabled": true,
+    "min_event_score": 112,
+    "multi_platform_score": 104,
+    "firstparty_fresh_hours": 18,
+    "min_firstparty_heat": 68
+  },
+  "watch": {
+    "enabled": true,
+    "anthropic_news": true,
+    "anthropic_lookback_hours": 48,
+    "youtube": true,
+    "youtube_lookback_hours": 36,
+    "vip_news": true,
+    "hn_fast": true,
+    "feeds": [
+      {
+        "name": "OpenAI 官方",
+        "url": "https://openai.com/news/rss.xml",
+        "platform": "OpenAI 官网",
+        "kind": "firstparty",
+        "heat_base": 86,
+        "vip": true,
+        "lookback_hours": 48
+      },
+      {
+        "name": "Google DeepMind 博客",
+        "url": "https://deepmind.google/blog/rss.xml",
+        "platform": "DeepMind 官博",
+        "kind": "firstparty",
+        "heat_base": 82,
+        "vip": true,
+        "lookback_hours": 48
+      },
+      {
+        "name": "Google AI 博客",
+        "url": "https://blog.google/technology/ai/rss/",
+        "platform": "Google AI 官博",
+        "kind": "firstparty",
+        "heat_base": 80,
+        "vip": true,
+        "lookback_hours": 48
+      },
+      {
+        "name": "NVIDIA 博客",
+        "url": "https://blogs.nvidia.com/feed/",
+        "platform": "NVIDIA 官博",
+        "kind": "firstparty",
+        "heat_base": 76,
+        "vip": true,
+        "lookback_hours": 48
+      },
+      {
+        "name": "Hugging Face 博客",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "platform": "HuggingFace 博客",
+        "kind": "firstparty",
+        "heat_base": 72,
+        "vip": false,
+        "lookback_hours": 48
+      },
+      {
+        "name": "The Verge AI",
+        "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "platform": "The Verge",
+        "kind": "media",
+        "heat_base": 66,
+        "vip": false,
+        "lookback_hours": 24
+      },
+      {
+        "name": "WIRED AI",
+        "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "platform": "WIRED",
+        "kind": "media",
+        "heat_base": 64,
+        "vip": false,
+        "lookback_hours": 24
+      },
+      {
+        "name": "MIT Tech Review AI",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+        "platform": "MIT科技评论",
+        "kind": "media",
+        "heat_base": 64,
+        "vip": false,
+        "lookback_hours": 24
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "platform": "Simon Willison 博客",
+        "kind": "blogger",
+        "heat_base": 66,
+        "vip": true,
+        "lookback_hours": 24
+      },
+      {
+        "name": "Latent Space",
+        "url": "https://www.latent.space/feed",
+        "platform": "Latent Space",
+        "kind": "blogger",
+        "heat_base": 62,
+        "vip": true,
+        "lookback_hours": 48
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com/feed",
+        "platform": "Import AI",
+        "kind": "blogger",
+        "heat_base": 60,
+        "vip": true,
+        "lookback_hours": 72
+      },
+      {
+        "name": "The Information",
+        "url": "https://www.theinformation.com/feed",
+        "platform": "The Information",
+        "kind": "media",
+        "heat_base": 66,
+        "vip": true,
+        "lookback_hours": 24
+      }
+    ],
+    "youtube_channels": [
+      {
+        "name": "Lex Fridman",
+        "channel_id": "UCJIfeSCssxSC_Dhc5s7woww",
+        "vip": true
+      },
+      {
+        "name": "Y Combinator",
+        "channel_id": "UCxIJaCMEptJjxmmQgGFsnCg",
+        "vip": true
+      },
+      {
+        "name": "Google DeepMind",
+        "channel_id": "UCP7jMXSY2xbc3KCAE0MHQ-A",
+        "vip": true
+      }
+    ],
+    "vip_queries": [
+      {
+        "group": "马斯克/xAI/Grok",
+        "q": "\"Elon Musk\" OR xAI OR Grok when:6h",
+        "max_age_hours": 8
+      },
+      {
+        "group": "Altman/OpenAI",
+        "q": "(\"Sam Altman\" OR OpenAI) when:6h",
+        "max_age_hours": 8
+      },
+      {
+        "group": "Anthropic/Claude/Amodei",
+        "q": "Anthropic OR Claude OR \"Dario Amodei\" when:6h",
+        "max_age_hours": 8
+      },
+      {
+        "group": "黄仁勋/纳德拉/扎克伯格/Hassabis",
+        "q": "(Nvidia OR \"Jensen Huang\" OR \"Satya Nadella\" OR \"Mark Zuckerberg\" OR \"Demis Hassabis\") when:6h",
+        "max_age_hours": 8
+      },
+      {
+        "group": "Karpathy/LeCun/研究员",
+        "q": "(\"Andrej Karpathy\" OR \"Yann LeCun\" OR \"Ilya Sutskever\" OR \"AI researcher\") when:6h",
+        "max_age_hours": 8
+      },
+      {
+        "group": "中文科技快讯",
+        "q": "(OpenAI OR Anthropic OR Claude OR 大模型 OR 人工智能 OR 英伟达) when:6h",
+        "max_age_hours": 8,
+        "lang": "zh"
+      }
+    ],
+    "vip_names": [
+      "Elon Musk",
+      "马斯克",
+      "Sam Altman",
+      "奥特曼",
+      "Dario Amodei",
+      "Jensen Huang",
+      "黄仁勋",
+      "Satya Nadella",
+      "纳德拉",
+      "Mark Zuckerberg",
+      "扎克伯格",
+      "Sundar Pichai",
+      "Demis Hassabis",
+      "Andrej Karpathy",
+      "Karpathy",
+      "Yann LeCun",
+      "Ilya Sutskever",
+      "Swyx"
+    ]
+  },
+  "extra_sources": {
+    "hn": true,
+    "gnews_zh": true,
+    "gnews_en": true,
+    "huggingface": true,
+    "github": true,
+    "hn_min_points": 40,
+    "hn_lookback_hours": 24,
+    "gnews_max_items": 30,
+    "hn_comments_for": 6,
+    "hot_keywords": [
+      "AI",
+      "人工智能",
+      "大模型",
+      "模型",
+      "GPT",
+      "OpenAI",
+      "Claude",
+      "Anthropic",
+      "DeepSeek",
+      "Kimi",
+      "千问",
+      "Qwen",
+      "豆包",
+      "元宝",
+      "智能体",
+      "Agent",
+      "算力",
+      "芯片",
+      "英伟达",
+      "马斯克",
+      "Grok",
+      "Gemini",
+      "机器人",
+      "智谱",
+      "文心",
+      "通义"
+    ],
+    "hot_boards": [
+      {
+        "kind": "douyin",
+        "name": "抖音热榜",
+        "platform": "抖音",
+        "url": "https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web",
+        "max_items": 12,
+        "referer": "https://www.douyin.com/"
+      },
+      {
+        "kind": "toutiao",
+        "name": "头条热榜",
+        "platform": "头条",
+        "url": "https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc",
+        "max_items": 12,
+        "referer": "https://www.toutiao.com/"
+      },
+      {
+        "kind": "baidu",
+        "name": "百度热搜",
+        "platform": "百度",
+        "url": "https://top.baidu.com/api/board?platform=wise&tab=realtime",
+        "max_items": 10
+      },
+      {
+        "kind": "tieba",
+        "name": "贴吧热榜",
+        "platform": "贴吧",
+        "url": "https://tieba.baidu.com/hottopic/browse/topicList",
+        "max_items": 10
+      }
+    ]
+  },
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "temperature": 0.85
+  },
+  "runtime": {
+    "stage_deadline_s": 40,
+    "feeds_deadline_s": 25,
+    "enrich_deadline_s": 15,
+    "feed_cache_minutes": 20,
+    "anthropic_cache_hours": 6
+  },
+  "vertical": "ai",
+  "follow_builders": true,
+  "allow_deep": true,
+  "verticalLabel": "AI 圈",
+  "verticals": {
+    "tech": {
+      "label": "科技圈",
+      "description": "泛科技/商业/航天/汽车/芯片/消费电子热点（非 AI 主线）",
+      "out_subdir": "tech-koubo",
+      "follow_builders": false,
+      "allow_deep": false,
+      "canon": [
+        [
+          "jd-dreame",
+          "京东投资追觅",
+          "追觅|俞浩|嘉美包装|京东.{0,8}(?:投资|注资|救)|刘强东",
+          "互联网"
+        ],
+        [
+          "spacex-starship",
+          "SpaceX 星舰与航天",
+          "spacex|starship|星舰|星链|starlink|falcon|龙飞船|火箭|航天|卫星|低轨|发射",
+          "航天"
+        ],
+        [
+          "tesla",
+          "特斯拉与马斯克",
+          "tesla|特斯拉|马斯克|musk|cybertruck|robotaxi|\\bfsd\\b",
+          "汽车"
+        ],
+        [
+          "ev-china",
+          "国产新能源车",
+          "比亚迪|蔚来|小鹏|理想汽车|问界|小米汽车|极氪|领克|长安汽车|长城汽车|\\bsu7\\b|\\byu7\\b|零跑|吉利|电动车|新能源车|自动驾驶|智驾",
+          "汽车"
+        ],
+        [
+          "chips",
+          "芯片与半导体",
+          "芯片|半导体|光刻|台积电|tsmc|中芯|hbm|存储芯片|英伟达|nvidia|\\bamd\\b|高通|intel|英特尔|出口管制|晶圆|晶片",
+          "芯片半导体"
+        ],
+        [
+          "apple",
+          "苹果动态",
+          "苹果|iphone|ipad|macbook|vision\\s*pro|库克|\\bcook\\b|\\bios\\b",
+          "消费电子"
+        ],
+        [
+          "huawei",
+          "华为动态",
+          "华为|鸿蒙|harmonyos|麒麟|昇腾|鲲鹏|余承东",
+          "消费电子"
+        ],
+        [
+          "xiaomi",
+          "小米动态",
+          "小米|雷军|redmi",
+          "消费电子"
+        ],
+        [
+          "robotics",
+          "机器人与具身智能",
+          "机器人|humanoid|optimus|figure\\s*ai|宇树|人形机器人|具身智能|机械臂|减速器",
+          "机器人"
+        ],
+        [
+          "battery-energy",
+          "电池/储能/光伏",
+          "电池|储能|光伏|锂电|宁德时代|充电桩|固态电池|新能源",
+          "能源"
+        ],
+        [
+          "display-consumer",
+          "消费电子与显示",
+          "折叠屏|面板|oled|屏幕|电视|耳机|可穿戴|无人机|大疆|相机|索尼|三星",
+          "消费电子"
+        ],
+        [
+          "china-internet",
+          "中国互联网公司",
+          "京东|阿里|腾讯|字节|美团|拼多多|百度|网易|蚂蚁|滴滴|快手|抖音|小红书",
+          "互联网"
+        ],
+        [
+          "us-bigtech",
+          "美国科技巨头",
+          "google|谷歌|microsoft|微软|\\bmeta\\b|amazon|亚马逊",
+          "互联网"
+        ],
+        [
+          "tech-policy",
+          "科技政策与监管",
+          "出口管制|制裁|关税|反垄断|禁令|罚款|数据安全|隐私|监管|法案|听证",
+          "政策监管"
+        ]
+      ],
+      "sources": {
+        "feed_x": "",
+        "feed_podcasts": "",
+        "feed_blogs": ""
+      },
+      "selection": {
+        "max_builders": 0,
+        "max_tweets_per_builder": 0,
+        "max_podcasts": 0,
+        "max_blogs": 0,
+        "extra_items_top": 12,
+        "events_top": 8,
+        "items_per_event": 6,
+        "vip_top": 8,
+        "enrich_top": 6,
+        "comment_events_top": 3
+      },
+      "monitor": {
+        "alert_score": 84,
+        "hot_signal_threshold": 86,
+        "controversy_alert": 0.55,
+        "breaking_score": 145,
+        "high_score": 115,
+        "cooldown_hours": 4,
+        "max_alerts": 3
+      },
+      "gate": {
+        "enabled": true,
+        "min_event_score": 96,
+        "multi_platform_score": 92,
+        "firstparty_fresh_hours": 18,
+        "min_firstparty_heat": 70
+      },
+      "profiles": {
+        "flash": {
+          "duration_seconds": 60,
+          "char_range": [
+            240,
+            330
+          ],
+          "prompt_template": "prompts/koubo-tech.md",
+          "style": "tech"
+        }
+      },
+      "watch": {
+        "enabled": true,
+        "anthropic_news": false,
+        "youtube": false,
+        "vip_news": false,
+        "hn_fast": false,
+        "feeds": [
+          {
+            "name": "IT之家",
+            "url": "https://www.ithome.com/rss/",
+            "platform": "IT之家",
+            "kind": "media",
+            "heat_base": 72,
+            "lookback_hours": 24
+          },
+          {
+            "name": "新浪科技",
+            "url": "https://rss.sina.com.cn/tech/rollnews.xml",
+            "platform": "新浪科技",
+            "kind": "media",
+            "heat_base": 68,
+            "lookback_hours": 24
+          },
+          {
+            "name": "钛媒体",
+            "url": "https://www.tmtpost.com/rss.xml",
+            "platform": "钛媒体",
+            "kind": "media",
+            "heat_base": 67,
+            "lookback_hours": 24
+          },
+          {
+            "name": "爱范儿",
+            "url": "https://www.ifanr.com/feed",
+            "platform": "爱范儿",
+            "kind": "media",
+            "heat_base": 67,
+            "lookback_hours": 24
+          },
+          {
+            "name": "少数派",
+            "url": "https://sspai.com/feed",
+            "platform": "少数派",
+            "kind": "media",
+            "heat_base": 62,
+            "lookback_hours": 24
+          },
+          {
+            "name": "TechCrunch",
+            "url": "https://techcrunch.com/feed/",
+            "platform": "TechCrunch",
+            "kind": "media",
+            "heat_base": 69,
+            "lookback_hours": 24
+          },
+          {
+            "name": "The Verge",
+            "url": "https://www.theverge.com/rss/index.xml",
+            "platform": "The Verge",
+            "kind": "media",
+            "heat_base": 71,
+            "lookback_hours": 24
+          },
+          {
+            "name": "Ars Technica",
+            "url": "https://feeds.arstechnica.com/arstechnica/index",
+            "platform": "Ars Technica",
+            "kind": "media",
+            "heat_base": 67,
+            "lookback_hours": 24
+          },
+          {
+            "name": "Electrek",
+            "url": "https://electrek.co/feed/",
+            "platform": "Electrek",
+            "kind": "media",
+            "heat_base": 67,
+            "lookback_hours": 24
+          }
+        ],
+        "youtube_channels": [],
+        "vip_queries": [],
+        "vip_names": []
+      },
+      "extra_sources": {
+        "enabled": true,
+        "hn": true,
+        "hn_queries": [
+          "SpaceX",
+          "Starship",
+          "Tesla",
+          "Apple",
+          "Nvidia",
+          "chip",
+          "robot",
+          "EV",
+          "Xiaomi",
+          "Huawei"
+        ],
+        "hn_min_points": 80,
+        "hn_lookback_hours": 24,
+        "hn_comments_for": 6,
+        "gnews_zh": false,
+        "gnews_en": false,
+        "huggingface": false,
+        "github": false,
+        "toutiao_max_items": 18,
+        "ths_max_items": 10,
+        "hot_board_kind": "tech",
+        "hot_boards": [
+          {
+            "kind": "douyin",
+            "name": "抖音热榜",
+            "platform": "抖音",
+            "url": "https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web",
+            "max_items": 12,
+            "referer": "https://www.douyin.com/"
+          },
+          {
+            "kind": "toutiao",
+            "name": "头条热榜",
+            "platform": "头条",
+            "url": "https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc",
+            "max_items": 12,
+            "referer": "https://www.toutiao.com/"
+          },
+          {
+            "kind": "baidu",
+            "name": "百度热搜",
+            "platform": "百度",
+            "url": "https://top.baidu.com/api/board?platform=wise&tab=realtime",
+            "max_items": 10
+          },
+          {
+            "kind": "tieba",
+            "name": "贴吧热榜",
+            "platform": "贴吧",
+            "url": "https://tieba.baidu.com/hottopic/browse/topicList",
+            "max_items": 10
+          },
+          {
+            "kind": "ths",
+            "name": "同花顺热股榜",
+            "platform": "同花顺",
+            "url": "https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=hour&list_type=normal",
+            "max_items": 10,
+            "keep_names": [
+              "宇树科技",
+              "宁德时代",
+              "中际旭创",
+              "新易盛",
+              "长鑫科技",
+              "瑞芯微",
+              "上海贝岭",
+              "中国长城",
+              "中芯国际",
+              "比亚迪",
+              "寒武纪",
+              "科大讯飞"
+            ]
+          }
+        ],
+        "hot_keywords": [
+          "科技",
+          "芯片",
+          "半导体",
+          "光刻",
+          "台积电",
+          "英伟达",
+          "NVIDIA",
+          "AMD",
+          "高通",
+          "英特尔",
+          "手机",
+          "苹果",
+          "iPhone",
+          "华为",
+          "鸿蒙",
+          "麒麟",
+          "小米",
+          "荣耀",
+          "OPPO",
+          "vivo",
+          "折叠屏",
+          "汽车",
+          "新能源",
+          "电动车",
+          "特斯拉",
+          "Tesla",
+          "马斯克",
+          "SpaceX",
+          "星舰",
+          "Starship",
+          "火箭",
+          "航天",
+          "卫星",
+          "星链",
+          "Starlink",
+          "比亚迪",
+          "蔚来",
+          "小鹏",
+          "理想",
+          "问界",
+          "SU7",
+          "YU7",
+          "电池",
+          "固态电池",
+          "储能",
+          "光伏",
+          "充电",
+          "自动驾驶",
+          "智驾",
+          "机器人",
+          "人形机器人",
+          "具身智能",
+          "无人机",
+          "大疆",
+          "京东",
+          "刘强东",
+          "追觅",
+          "阿里",
+          "腾讯",
+          "字节",
+          "美团",
+          "拼多多",
+          "百度",
+          "网易",
+          "蚂蚁",
+          "微软",
+          "谷歌",
+          "Meta",
+          "亚马逊",
+          "索尼",
+          "三星",
+          "面板",
+          "OLED",
+          "显示",
+          "5G",
+          "6G",
+          "算力",
+          "数据中心",
+          "服务器",
+          "量子",
+          "通信",
+          "卫星导航",
+          "数据安全",
+          "数字货币",
+          "出口管制",
+          "制裁",
+          "关税",
+          "反垄断",
+          "收购",
+          "并购",
+          "裁员",
+          "上市",
+          "极氪",
+          "领克"
+        ]
+      },
+      "runtime": {
+        "stage_deadline_s": 35,
+        "feeds_deadline_s": 15,
+        "enrich_deadline_s": 15,
+        "comments_deadline_s": 9,
+        "feed_cache_minutes": 20
+      },
+      "exclude_item_regex": "(?i)\\bclaude\\b|\\bopenai\\b|chatgpt|\\banthropic\\b|\\bgemini\\b|\\bdeepseek\\b|\\bkimi\\b|\\bqwen\\b|大模型|人工智能|生成式|\\bllm\\b|\\bai\\s*agent\\b|ai\\s*科研|ai\\s*泡沫|ai\\s*编程|ai\\s*模型|ai\\s*视频|ai\\s*绘画|智能体"
+    }
+  }
+}

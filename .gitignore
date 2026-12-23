@@ -1,0 +1,22 @@
+# Secrets / local credentials
+.env
+accounts.db
+x_accounts.txt
+
+# Runtime state & generated output
+output/
+x_rotation.json
+x_userids.json
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

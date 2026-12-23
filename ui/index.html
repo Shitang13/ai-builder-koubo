@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>老K 口播工作台 · 实时版</title>
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7f0;--accent:#4f46e5;--accent2:#7c3aed;--soft:#eef0ff;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--shadow:0 10px 30px rgba(17,24,39,.06)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 480px at 8% -12%,#e8e5ff 0,transparent 60%),var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:1440px;margin:0 auto;padding:16px 20px 32px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.brand h1{margin:0;font-size:18px}.brand p{margin:0;color:var(--muted);font-size:12px}
+.top-r{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#9ca3af}.dot.ok{background:#22c55e}.dot.err{background:#ef4444}.dot.bad{background:#ef4444}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:8px}.tab{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 13px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink)}
+.tab b{display:block;font-size:14px}.tab span{display:block;font-size:11px;color:var(--muted)}.tab.active{border-color:var(--accent);background:linear-gradient(180deg,#f6f5ff,#fff)}
+.refresh{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}.btn.sm{padding:5px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(350px,420px) 1fr;gap:14px;align-items:start}@media(max-width:1020px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fafaff,#fff)}.ph h2{margin:0;font-size:14px}
+.muted{color:var(--muted);font-size:12px}
+.cats{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 0}
+.cat{border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;cursor:pointer;color:var(--muted);font-family:inherit}
+.cat.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.events{padding:9px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 215px);overflow:auto}
+.ev{border:1px solid var(--line);border-radius:13px;padding:10px 10px 8px;cursor:pointer;transition:.15s;background:#fff}
+.ev:hover{border-color:#cfd2f7}.ev.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.1);background:linear-gradient(180deg,#faf9ff,#fff)}
+.evr{display:flex;gap:8px;align-items:flex-start}.rank{width:22px;height:22px;border-radius:7px;background:var(--soft);color:var(--accent);font-weight:800;font-size:11.5px;display:grid;place-items:center;flex:none;margin-top:2px}.ev.sel .rank{background:var(--accent);color:#fff}
+.evm{flex:1;min-width:0}.evl{font-weight:700;font-size:13.5px}.evmeta{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;align-items:center}
+.chip{display:inline-flex;gap:3px;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.8px;border:1px solid var(--line);color:var(--muted);background:#fafafa;white-space:nowrap}
+.level-突发{color:#b91c1c;background:#fee2e2;border-color:#fecaca}.level-高热{color:#b45309;background:#fef3c7;border-color:#fde68a}.level-争议{color:#7c3aed;background:#ede9fe;border-color:#ddd6fe}.level-热点{color:#1d4ed8;background:#dbeafe;border-color:#bfdbfe}
+.cat-chip{color:#0f766e;background:#ccfbf1;border-color:#99f6e4}
+.score{font-weight:800;color:var(--accent)}.bl{height:4px;background:#eef0f8;border-radius:9px;overflow:hidden;margin-top:6px}.bl i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.pick{margin-left:auto;flex:none;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-family:inherit}.ev.sel .pick{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.detail{margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}.it{padding:5px 0;border-bottom:1px solid #f3f4f9}.it:last-child{border:0}.it .s{font-size:10.8px;color:var(--muted);margin-right:5px}.it a{color:var(--ink);text-decoration:none;font-weight:600;font-size:12.3px}.it a:hover{color:var(--accent)}
+.cm{font-size:11.3px;color:#4b5563;background:#f8f8fc;border-left:2px solid #d9d9f5;padding:2px 7px;margin-top:3px;border-radius:0 6px 6px 0}
+.empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:12.5px}
+.work{display:flex;flex-direction:column;gap:12px}
+.selstrip{padding:11px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fafaff,#fff)}
+.selt{font-weight:700;font-size:13.5px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.selrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.seg{display:inline-flex;background:#f3f4fa;border:1px solid var(--line);border-radius:9px;padding:2px}.seg button{border:0;background:transparent;padding:4px 10px;border-radius:7px;font-size:12px;cursor:pointer;color:var(--muted);font-family:inherit;font-weight:600}.seg button.on{background:#fff;color:var(--accent)}
+.streams{padding:11px 12px 13px;display:flex;flex-direction:column;gap:10px}
+.gmeta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.stream{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff}.stream.running{border-color:#c7c9f5}.stream.done{border-color:#bbf7d0}.stream.error{border-color:#fecaca}
+.sh{display:flex;gap:7px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);background:#fbfbfe;font-size:12px}.sidx{font-weight:700;color:var(--accent)}.phase{color:var(--muted)}
+.tm{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;font-size:12.5px}
+.sp{width:13px;height:13px;border-radius:50%;border:2px solid #dfe0f7;border-top-color:var(--accent);animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.think{margin:0;padding:6px 11px 0;white-space:pre-wrap;font:inherit;font-size:11.5px;line-height:1.5;max-height:68px;overflow:hidden;color:#8b8fa3;display:none}.think.show{display:block}
+.stext{margin:0;padding:10px 11px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13.3px;line-height:1.7;max-height:260px;overflow:auto;min-height:56px}.stext:empty::before{content:"等待模型输出…";color:#9ca3af}
+.sf{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:6px 10px;border-top:1px solid var(--line);font-size:11.7px;color:var(--muted)}.sf .ok{color:var(--ok);font-weight:700}.sf .er{color:var(--bad);font-weight:700}
+.mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 8px;font-size:11px;cursor:pointer;font-family:inherit;color:var(--ink)}.mini:hover{border-color:var(--accent);color:var(--accent)}
+.hist{max-height:280px;overflow:auto;padding:7px 9px 10px}.hi{display:flex;gap:8px;padding:7px 8px;border-radius:9px;cursor:pointer}.hi:hover{background:#f7f7ff}.hi .ht{flex:1;min-width:0;font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hi .hm{font-size:11px;color:var(--muted);flex:none}
+.mask{position:fixed;inset:0;background:rgba(17,24,39,.35);display:none;z-index:50}.mask.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(680px,94vw);background:#fff;z-index:51;transform:translateX(102%);transition:.2s;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(17,24,39,.16)}.drawer.show{transform:none}
+.dh{display:flex;gap:8px;align-items:center;padding:11px 15px;border-bottom:1px solid var(--line)}.dh b{flex:1;font-size:13.5px}.db{padding:13px 15px;overflow:auto;flex:1}.db pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:13.6px;line-height:1.78}
+.tag{font-weight:800;color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#111827;color:#fff;padding:8px 14px;border-radius:10px;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s;z-index:99}.toast.show{opacity:1;transform:translateX(-50%)}
+.foot{margin-top:14px;color:var(--muted);font-size:11.5px;text-align:center}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">K</div><div><h1>老K 口播工作台</h1><p>多平台实时热点 · 选热点直接出稿 · AI 圈 / 科技圈</p></div></div>
+<div class="top-r"><div class="pill"><span class="dot" id="liveDot"></span><span id="liveText">连接中…</span></div><div class="pill"><span class="dot" id="mDot"></span><span id="mText">检测模型…</span></div></div></header>
+<div class="bar"><nav class="tabs"><button class="tab active" data-v="ai"><b>AI 圈</b><span>模型 / 大咖 / 行业争议</span></button><button class="tab" data-v="tech"><b>科技圈</b><span>航天 / 汽车 / 芯片 / 商业热点</span></button></nav>
+<div class="refresh"><span id="scanMeta">—</span><span id="nextRefresh"></span><button class="btn ghost sm" id="btnRefresh">立即刷新</button></div></div>
+<main class="grid">
+<section class="panel"><div class="ph"><h2>实时热点</h2><span class="muted" id="evMeta"></span></div><div class="cats" id="cats"></div><div class="events" id="events"><div class="empty">加载中…</div></div></section>
+<section class="work"><div class="panel"><div class="selstrip" id="selStrip"><div class="selt">先在左侧选一个热点 <span class="muted">点卡片选中，按需补抓评论与原文</span></div></div><div class="streams" id="streams"><div class="empty">选热点 → 选篇数 → 生成；边生成边显示，计时按 0.1 秒走。</div></div></div>
+<div class="panel"><div class="ph"><h2>成稿库</h2><span class="muted" id="histMeta"></span></div><div class="hist" id="hist"><div class="empty">还没有稿件</div></div></div></section>
+</main><div class="foot">热点自动刷新；素材来自公开源与官方发布，发布前请人工核对事实与合规要求。</div></div>
+<div class="mask" id="mask"></div><aside class="drawer" id="drawer"><div class="dh"><b id="dTitle">成稿预览</b><button class="mini" id="btnCopy">复制全文</button><button class="mini" id="btnClose">关闭</button></div><div class="db"><pre id="dBody"></pre></div></aside>
+<div class="toast" id="toast"></div>
+<script>
+const S={v:'ai',data:null,off:0,es:null,sel:null,detail:null,gen:null,count:1,cat:'全部',dPath:null,dText:''};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sNow=()=>(Date.now()+S.off)/1000;
+const sync=t=>{if(t)S.off=t*1000-Date.now();};
+const fmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60);return String(m).padStart(2,'0')+':'+(s-m*60).toFixed(1).padStart(4,'0');};
+const ago=s=>s<2?'刚刚':s<60?Math.floor(s)+' 秒前':Math.floor(s/60)+' 分钟前';
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2300);}
+async function api(p,o){const r=await fetch(p,Object.assign({headers:{'Content-Type':'application/json'}},o||{}));let d;try{d=await r.json()}catch(e){d={ok:false,error:'响应解析失败'}}return d;}
+const curEv=()=>{const b=S.data&&S.data.brief;return b?((b.events||[]).find(e=>e.id===S.sel)||null):null;};
+
+function setLive(k,t){$('liveDot').className='dot '+k;$('liveText').textContent=t;}
+function tick(){
+  const now=sNow(),d=S.data;
+  if(d){const ag=d.updated?Math.max(0,now-d.updated):null;
+    $('scanMeta').textContent=(d.brief?('最后更新 '+(ag==null?'—':ago(ag))):'等待首轮数据')+(d.cycleMs!=null?(' · 抓取 '+(d.cycleMs/1000).toFixed(1)+'s'):'');
+    const rs=d.refreshSeconds||30; $('nextRefresh').textContent=d.refreshing?'刷新中…':(d.updated?('下一轮约 '+Math.max(0,Math.ceil(rs-(now-d.updated)))+'s'):'');}
+  document.querySelectorAll('[data-timer]').forEach(el=>{const st=parseFloat(el.dataset.start);if(!st)return;const en=parseFloat(el.dataset.end||0);el.textContent=fmt((en||now)-st);});
+}
+setInterval(tick,100);
+
+function renderModel(){const l=(S.data&&S.data.llm)||{};$('mDot').className='dot '+(l.ready?'ok':'bad');$('mText').textContent=l.ready?('模型就绪 · '+(l.model||'')):'未配置 API Key';}
+
+function renderCats(){
+  const b=S.data&&S.data.brief; if(!b){$('cats').innerHTML='';return;}
+  const list=[...new Set((b.events||[]).map(e=>e.category||'综合'))];
+  if(S.cat!=='全部'&&!list.includes(S.cat))S.cat='全部';
+  $('cats').innerHTML=['全部',...list].map(c=>'<button class="cat'+(S.cat===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
+  $('cats').querySelectorAll('.cat').forEach(el=>el.onclick=()=>{S.cat=el.dataset.c;renderCats();renderEvents();});
+}
+
+function renderEvents(){
+  const box=$('events'),b=S.data&&S.data.brief;
+  if(!b||!(b.events||[]).length){box.innerHTML='<div class="empty">'+(S.data&&S.data.refreshing?'正在抓取第一轮热点…':'暂时没有聚合到热点，稍后会自动刷新。')+'</div>';$('evMeta').textContent='';return;}
+  const evs=b.events.filter(e=>S.cat==='全部'||(e.category||'综合')===S.cat);
+  $('evMeta').textContent=evs.length+' 个事件 · '+(b.warningCount?('警告 '+b.warningCount):'源正常');
+  box.innerHTML=evs.map((e,i)=>{
+    const sel=e.id===S.sel,sc=Number(e.score||0),w=Math.max(8,Math.min(100,sc/1.6));
+    const plats=(e.platforms||[]).slice(0,4).map(p=>'<span class="chip">'+esc(p)+'</span>').join('');
+    const cm=(e.items||[]).reduce((a,it)=>a+(it.comments||0),0);
+    let det='';
+    if(sel&&S.detail&&S.detail.id===e.id){
+      det='<div class="detail">'+(S.detail.items||[]).map(it=>{const u=it.hn_url||it.url||'#';
+        return '<div class="it"><span class="s">'+esc(it.source||it.platform||'')+'</span><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(it.title||'')+'</a>'
+          +((it.top_comments||[]).length?' <span class="chip">评论 '+it.top_comments.length+'</span>':'')
+          +(it.top_comments||[]).slice(0,3).map(c=>'<div class="cm">'+esc(String(c).slice(0,140))+'</div>').join('')+'</div>';}).join('')+'</div>';
+    }
+    return '<div class="ev'+(sel?' sel':'')+'" data-id="'+esc(e.id)+'"><div class="evr"><div class="rank">'+(i+1)+'</div><div class="evm">'
+      +'<div class="evl">'+esc(e.label)+'</div><div class="evmeta"><span class="chip level-'+esc(e.level||'热点')+'">'+esc(e.level)+'</span>'
+      +'<span class="chip cat-chip">'+esc(e.category||'综合')+'</span><span class="chip">热度 <b class="score">'+esc(sc)+'</b></span>'
+      +'<span class="chip">争议 '+esc(e.controversy)+'</span><span class="chip">'+esc(e.n_items)+' 条</span>'
+      +(cm?'<span class="chip">评论 '+cm+'</span>':'')+plats+'</div><div class="bl"><i style="width:'+w+'%"></i></div></div>'
+      +'<button class="pick">'+(sel?'已选':'选它')+'</button></div>'+det+'</div>';
+  }).join('');
+  box.querySelectorAll('.ev').forEach(el=>el.onclick=ev=>{if(ev.target.closest('a'))return;selectEv(el.dataset.id);});
+}
+
+async function selectEv(id){
+  if(S.sel===id)return; S.sel=id;S.detail=null;renderEvents();renderStrip();
+  try{const r=await api('/api/event?vertical='+S.v+'&id='+encodeURIComponent(id));if(r.ok&&S.sel===id){S.detail=r.event;renderEvents();}}catch(e){}
+}
+
+function renderStrip(){
+  const e=curEv(),box=$('selStrip');
+  if(!e){box.innerHTML='<div class="selt">先在左侧选一个热点 <span class="muted">点卡片选中，按需补抓评论与原文</span></div>';return;}
+  const run=S.gen&&S.gen.status==='running';
+  const seg=[1,2,3,5].map(n=>'<button data-n="'+n+'" class="'+(S.count===n?'on':'')+'">'+n+' 篇</button>').join('');
+  box.innerHTML='<div class="selt">已选：'+esc(e.label)+' <span class="chip level-'+esc(e.level||'热点')+'">'+esc(e.level)+'</span> <span class="muted">'+esc(e.category||'综合')+' · 热度 '+esc(e.score)+' · '+((e.platforms||[]).length)+' 个平台</span></div>'
+    +'<div class="selrow"><span class="muted">篇数</span><div class="seg" id="segCount">'+seg+'</div>'
+    +'<button class="btn primary" id="btnGen"'+(run||!(S.data&&S.data.llm&&S.data.llm.ready)?' disabled':'')+'>'+(run?'生成中…':'为这个热点生成文案')+'</button>'
+    +'<span class="muted">同一热点换标题与切入角度；边生成边显示。</span></div>';
+  box.querySelectorAll('#segCount button').forEach(b=>b.onclick=()=>{S.count=+b.dataset.n;renderStrip();});
+  const g=$('btnGen'); if(g)g.onclick=generate;
+}
+
+function adopt(job){
+  if(!job){S.gen=null;return;}
+  const pv=S.gen&&S.gen.id===job.id?S.gen:null;
+  S.gen=Object.assign({},job,{items:(job.items||[]).map(it=>{const o=pv&&(pv.items||[]).find(x=>x.i===it.i);return Object.assign({},it,{text:(o&&o.text)||it.text||'',reasoning:(o&&o.reasoning)||it.reasoning||''});})});
+}
+
+function renderStreams(){
+  const box=$('streams'),job=S.gen;
+  if(!job){box.innerHTML='<div class="empty">选热点 → 选篇数 → 生成；边生成边显示，计时按 0.1 秒走。</div>';return;}
+  const run=job.status==='running';
+  let h='<div class="gmeta"><b>'+esc(job.label||'')+'</b><span>共 '+job.count+' 篇 · '+(run?'生成中':job.status==='done'?'全部完成':'部分失败')+'</span>'
+    +'<span class="chip">'+(job.vertical==='tech'?'科技圈':'AI 圈')+'</span><span class="tm" data-timer data-start="'+job.started+'"'+(job.ended?' data-end="'+job.ended+'"':'')+'>'+fmt((job.ended||sNow())-job.started)+'</span></div>';
+  h+=(job.items||[]).map(it=>{
+    const st=it.status||'queued',cls=st==='running'?' running':st==='done'?' done':st==='error'?' error':'';
+    const sp=st==='running'?'<span class="sp"></span>':'';
+    const tm=it.started?'<span class="tm" data-timer data-start="'+it.started+'"'+(it.ended?' data-end="'+it.ended+'"':'')+'>'+fmt((it.ended||sNow())-it.started)+'</span>':'<span class="tm">—</span>';
+    let f='<span id="ch-'+it.i+'">'+(it.chars||0)+' 字</span>';
+    if(st==='done'){f+='<span class="ok">校验 '+((it.warnings||[]).length?'告警 '+(it.warnings||[]).length:'通过')+'</span>'+(it.title?'<span>'+esc(it.title)+'</span>':'')+(it.file?'<span class="muted">'+esc(it.file)+'</span><button class="mini" data-open="'+esc(it.file)+'">查看成稿</button>':'');}
+    else if(st==='error'){f+='<span class="er">'+esc(it.error||'失败')+'</span>';}
+    else{f+='<span class="muted">等待输出…</span>';}
+    return '<div class="stream'+cls+'" id="sc-'+it.i+'"><div class="sh"><span class="sidx">第 '+it.i+' 篇</span>'+sp+'<span class="phase" id="ph-'+it.i+'">'+esc(it.phase||'')+'</span>'+tm+'</div>'
+      +'<pre class="think'+(st==='running'&&it.reasoning?' show':'')+'" id="th-'+it.i+'">'+esc((it.reasoning||'').slice(-600))+'</pre>'
+      +'<pre class="stext" id="tx-'+it.i+'">'+esc(it.text||'')+'</pre><div class="sf">'+f+'</div></div>';
+  }).join('');
+  box.innerHTML=h;
+  box.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openDrawer(b.dataset.open));
+  box.querySelectorAll('.stext').forEach(el=>{el.scrollTop=el.scrollHeight;});
+  box.querySelectorAll('.think').forEach(el=>{el.scrollTop=el.scrollHeight;});
+}
+
+function updItem(i){
+  const job=S.gen,it=(job.items||[]).find(x=>x.i===i),card=$('sc-'+i);
+  if(!it||!card){renderStreams();return;}
+  card.className='stream'+(it.status==='running'?' running':it.status==='done'?' done':it.status==='error'?' error':'');
+  const ph=$('ph-'+i);if(ph)ph.textContent=it.phase||'';
+  const tx=$('tx-'+i);if(tx){tx.textContent=it.text||'';if(it.status==='running')tx.scrollTop=tx.scrollHeight;}
+  const ch=$('ch-'+i);if(ch)ch.textContent=(it.chars||0)+' 字';
+  if(it.status!=='running')renderStreams();
+}
+
+async function generate(){
+  const e=curEv();if(!e)return toast('先在左侧选一个热点');
+  if(S.gen&&S.gen.status==='running')return toast('正在生成中，请稍等');
+  const r=await api('/api/generate',{method:'POST',body:JSON.stringify({vertical:S.v,event_id:e.id,count:S.count})});
+  if(!r.ok)return toast(r.error||'启动失败');
+  adopt(r.job);(S.gen.items||[]).forEach(it=>{it.text='';it.reasoning='';});renderStrip();renderStreams();
+}
+
+function renderHist(){
+  const l=(S.data&&S.data.scripts)||[],box=$('hist');$('histMeta').textContent=l.length?('共 '+l.length+' 篇'):'';
+  if(!l.length){box.innerHTML='<div class="empty">还没有稿件</div>';return;}
+  box.innerHTML=l.map(s=>'<div class="hi" data-p="'+esc(s.path)+'"><div class="ht">'+esc(s.title||s.id)+'</div><div class="hm">'+esc(s.date||'')+' · '+esc(s.chars||'?')+' 字</div></div>').join('');
+  box.querySelectorAll('.hi').forEach(el=>el.onclick=()=>openDrawer(el.dataset.p));
+}
+const hl=t=>esc(t).replace(/【(标题|口播文案|大咖原声|情绪设计|原文来源|制作备注)】/g,'<span class="tag">【$1】</span>');
+async function openDrawer(p){
+  if(!p)return;S.dPath=p;$('dTitle').textContent='成稿预览 · '+p;$('dBody').innerHTML='<span class="muted">加载中…</span>';
+  $('mask').classList.add('show');$('drawer').classList.add('show');
+  const r=await api('/api/file?vertical='+S.v+'&path='+encodeURIComponent(p));
+  if(!r.ok){$('dBody').textContent=r.error||'读取失败';return;}
+  S.dText=r.content;$('dBody').innerHTML=hl(r.content);
+}
+const closeDrawer=()=>{$('mask').classList.remove('show');$('drawer').classList.remove('show');};
+$('mask').onclick=closeDrawer;$('btnClose').onclick=closeDrawer;
+$('btnCopy').onclick=async()=>{if(!S.dText)return;try{await navigator.clipboard.writeText(S.dText);toast('已复制到剪贴板');}catch(e){toast('复制失败，请手动选择文本');}};
+
+function applySnapshot(d,evt){
+  if(evt&&d.serverNow)sync(d.serverNow);
+  if(S.data&&d.vertical!==S.v)return;
+  S.data=d;renderModel();
+  if(S.sel&&!curEv()){S.sel=null;S.detail=null;}
+  if(d.job&&(!S.gen||d.job.id!==S.gen.id||S.gen.status!=='running'))adopt(d.job);
+  renderCats();renderEvents();renderStrip();renderHist();if(S.gen)renderStreams();
+}
+function connect(v){
+  if(S.es){S.es.close();S.es=null;}
+  const es=new EventSource('/api/stream?vertical='+v);S.es=es;
+  es.onopen=()=>setLive('ok','实时更新中');es.onerror=()=>setLive('err','连接断开，重连中…');
+  es.addEventListener('snapshot',e=>{setLive('ok','实时更新中');applySnapshot(JSON.parse(e.data),true);});
+  es.addEventListener('tick',e=>sync(JSON.parse(e.data).now));
+  es.addEventListener('status',e=>{if(S.data)S.data.refreshing=!!JSON.parse(e.data).refreshing;});
+  es.addEventListener('job',e=>{const j=JSON.parse(e.data);if(S.data&&S.data.vertical!==S.v)return;if(!S.gen||S.gen.id!==j.id)adopt(j);else{S.gen.status=j.status;S.gen.ended=j.ended;}renderStrip();renderStreams();});
+  es.addEventListener('item',e=>{const j=JSON.parse(e.data);if(!S.gen||j.id!==S.gen.id){adopt(j);renderStreams();return;}
+    (j.items||[]).forEach(ni=>{const it=(S.gen.items||[]).find(x=>x.i===ni.i);if(it)Object.assign(it,{status:ni.status,phase:ni.phase,title:ni.title,chars:Math.max(it.chars||0,ni.chars||0),warnings:ni.warnings,file:ni.file,error:ni.error,started:ni.started||it.started,ended:ni.ended});});
+    S.gen.status=j.status;S.gen.ended=j.ended;renderStreams();if(j.status!=='running'){renderStrip();if(j.status==='done')toast('文案生成完成');}});
+  es.addEventListener('reason',e=>{const d=JSON.parse(e.data);if(!S.gen||d.job!==S.gen.id)return;const it=(S.gen.items||[]).find(x=>x.i===d.i);if(!it)return;
+    if(it.status!=='running'){it.status='running';it.phase='思考中…';if(!it.started)it.started=sNow();}
+    it.reasoning=(it.reasoning||'')+d.delta;const th=$('th-'+d.i);if(th){th.textContent=it.reasoning.slice(-600);th.classList.add('show');}
+    const ph=$('ph-'+d.i);if(ph&&!it.text)ph.textContent='思考中…';});
+  es.addEventListener('token',e=>{const d=JSON.parse(e.data);if(!S.gen||d.job!==S.gen.id)return;const it=(S.gen.items||[]).find(x=>x.i===d.i);if(!it)return;
+    if(it.status!=='running'){it.status='running';it.phase='输出中';if(!it.started)it.started=sNow();}
+    it.text=(it.text||'')+d.delta;it.chars=d.chars;updItem(d.i);});
+  es.addEventListener('replace',e=>{const d=JSON.parse(e.data);if(!S.gen||d.job!==S.gen.id)return;const it=(S.gen.items||[]).find(x=>x.i===d.i);if(it){it.text=d.text;it.chars=d.text.length;updItem(d.i);}});
+}
+
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  if(t.classList.contains('active'))return;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+  S.v=t.dataset.v;S.data=null;S.sel=null;S.detail=null;S.gen=null;S.cat='全部';
+  $('events').innerHTML='<div class="empty">正在加载热点…</div>';renderStrip();renderHist();connect(S.v);
+});
+$('btnRefresh').onclick=async()=>{const r=await api('/api/refresh',{method:'POST',body:JSON.stringify({vertical:S.v})});toast(r.ok?'已触发刷新，马上更新':'刷新失败');};
+connect('ai');
+</script></body></html>
